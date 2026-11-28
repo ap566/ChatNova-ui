@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#075e54" />
+  <title>ChatNova</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section id="auth-screen" class="auth-card">
+      <div class="brand">
+        <div class="brand-mark">C</div>
+        <div>
+          <h1>ChatNova</h1>
+          <p class="muted">Messages that bring people closer.</p>
+        </div>
+      </div>
+
+      <div id="auth-message" class="notice" role="status" aria-live="polite"></div>
+
+      <form id="login-form" class="auth-form">
+        <h2>Welcome back</h2>
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" autocomplete="email" placeholder="you@example.com" required />
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" autocomplete="current-password" placeholder="Your password" required />
+        <button type="submit" class="primary-btn">Log in</button>
+        <button type="button" id="forgot-password" class="text-btn">Forgot password?</button>
+        <p class="switch-copy">New to ChatNova? <button type="button" id="show-register" class="inline-btn">Create an account</button></p>
+      </form>
+
+      <form id="register-form" class="auth-form hidden">
+        <h2>Create your account</h2>
+        <label for="register-name">Display name</label>
+        <input id="register-name" type="text" autocomplete="name" maxlength="40" placeholder="Your name" required />
+        <label for="register-email">Email</label>
+        <input id="register-email" type="email" autocomplete="email" placeholder="you@example.com" required />
+        <label for="register-password">Password</label>
+        <input id="register-password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required />
+        <button type="submit" class="primary-btn">Create account</button>
+        <p class="switch-copy">Already registered? <button type="button" id="show-login" class="inline-btn">Log in</button></p>
+      </form>
+    </section>
+
+    <section id="chat-screen" class="chat-layout hidden">
+      <aside class="sidebar">
+        <header class="sidebar-header">
+          <div class="brand compact">
+            <div class="brand-mark">C</div>
+            <h1>ChatNova</h1>
+          </div>
+          <button id="sign-out" class="signout-btn" type="button">Sign out</button>
+        </header>
+        <div class="profile-strip">
+          <div class="avatar" id="user-avatar">?</div>
+          <div class="profile-info">
+            <strong id="current-user-name">User</strong>
+            <span id="current-user-email" class="muted"></span>
+          </div>
+        </div>
+        <form id="user-search-form" class="search-form">
+          <label for="user-search-input">Find people</label>
+          <div class="search-row">
+            <input id="user-search-input" type="search" placeholder="Search by display name" autocomplete="off" />
+            <button type="submit" aria-label="Search users">Search</button>
+          </div>
+        </form>
+        <div id="search-status" class="search-status" role="status" aria-live="polite"></div>
+        <div id="search-results" class="search-results"></div>
+        <div class="empty-conversations">
+          <div class="empty-icon">✦</div>
+          <h2>Your conversations</h2>
+          <p>Chat list and user search will be added in the next development step.</p>
+        </div>
+      </aside>
+      <section class="conversation-panel">
+        <div id="conversation-placeholder" class="welcome-panel">
+          <div class="welcome-logo">C</div>
+          <h2>Welcome to ChatNova</h2>
+          <p>Search for another user to start a private conversation.</p>
+          <span class="connection-status"><i></i> Authentication connected</span>
+        </div>
+        <div id="active-conversation" class="active-conversation hidden">
+          <header class="conversation-header">
+            <div class="avatar" id="conversation-avatar">?</div>
+            <div>
+              <strong id="conversation-name">Conversation</strong>
+              <p class="muted">Private conversation</p>
+            </div>
+          </header>
+          <div class="conversation-empty">
+            <h2>Conversation created</h2>
+            <p>Your private conversation is ready. Real-time message sending is the next step.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
